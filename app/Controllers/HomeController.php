@@ -17,7 +17,8 @@ final class HomeController extends BasePublicController
     /** Halaman lama: index.php */
     public function index(): void
     {
-        extract($this->boot());
+        // Landing page berisi katalog statis, jadi tidak perlu gagal hanya
+        // karena database belum dikonfigurasi atau sedang tidak tersedia.
         require_once BASE_PATH . '/app/Helpers/pages/public_index.php';
 
 /* ---------- DATA & HELPER ---------- */
