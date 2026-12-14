@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contoh Sistem Pop-up Hotelku</title>
+<link rel="stylesheet" href="admin/assets/batik-theme.css">
+<link rel="stylesheet" href="css/hotelku-modal.css">
+<style>
+    body { margin: 0; padding: 28px 16px; background: var(--background, #FAF6EA); color: var(--text, #3A2D0D); font-family: 'Inter', system-ui, sans-serif; }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    h1 { font-family: var(--serif, Georgia, serif); font-weight: 600; margin: 0 0 4px; }
+    p.lead { color: var(--text-soft, #6A5C3A); margin: 0 0 22px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+    button.demo { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border, #EDE2C2); background: var(--surface, #FFFEFA); color: inherit; font: 600 .9rem inherit; font-family: inherit; cursor: pointer; text-align: left; }
+    button.demo:hover { background: var(--hover, #FFF9E8); }
+    #log { margin-top: 20px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2, #FAF3DC); border: 1px solid var(--border, #EDE2C2); font: .85rem/1.6 ui-monospace, Consolas, monospace; min-height: 48px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <h1>Sistem Pop-up Hotelku</h1>
+    <p class="lead">Halaman contoh murni tampilan (tanpa database). Klik tombol untuk melihat tiap jenis pop-up. Hasil pilihan Anda dicatat di kotak bawah.</p>
+    <div class="grid">
+        <button class="demo" data-t="success">Success</button>
+        <button class="demo" data-t="error">Error</button>
+        <button class="demo" data-t="warning">Warning</button>
+        <button class="demo" data-t="info">Informasi</button>
+        <button class="demo" data-t="confirm">Konfirmasi</button>
+        <button class="demo" data-t="delete">Hapus dua langkah</button>
+        <button class="demo" data-t="form">Form modal</button>
+        <button class="demo" data-t="loading">Loading (3 detik)</button>
+    </div>
+    <div id="log" aria-live="polite">Belum ada tindakan.</div>
+</div>
+<script src="js/hotelku-modal.js"></script>
+<script>
+(function () {
+    var log = document.getElementById('log');
+    function say(t) { log.textContent = t; }
+    var act = {
+        success: function () { return HKModal.success('Tipe kamar \u201cDeluxe\u201d berhasil diperbarui.', 'Perubahan tersimpan').then(function () { say('Success ditutup'); }); },
+        error: function () { return HKModal.error('Nama tipe kamar sudah dipakai. Gunakan nama lain.', 'Data tidak dapat disimpan').then(function () { say('Error ditutup'); }); },
+        warning: function () { return HKModal.warning('Kamar ini masih memiliki reservasi aktif minggu depan.', 'Perhatian').then(function () { say('Warning ditutup'); }); },
+        info: function () { return HKModal.info('Check-in dimulai pukul 14.00 dan check-out pukul 12.00.', 'Informasi hotel').then(function () { say('Info ditutup'); }); },
+        confirm: function () { return HKModal.confirm({ type: 'confirm', title: 'Setujui pembayaran?', message: 'Pembayaran Rp 1.300.000 untuk reservasi #12 akan ditandai lunas.', confirmText: 'Ya, Setujui', details: [['Reservasi', '#12'], ['Nominal', 'Rp 1.300.000']] }).then(function (ok) { say('Konfirmasi: ' + (ok ? 'DISETUJUI' : 'dibatalkan')); }); },
+        'delete': function () { return HKModal.confirmDelete({ entity: 'Tipe kamar', name: 'Presidential Suite', details: [['Kapasitas', '4 tamu'], ['Harga / malam', 'Rp 1.300.000'], ['Kamar terkait', '1']], impact: 'Penghapusan ditolak bila tipe ini masih dipakai kamar atau reservasi.' }).then(function (ok) { say('Hapus: ' + (ok ? 'DIKONFIRMASI dua langkah (di halaman asli, data baru dihapus saat ini)' : 'dibatalkan, tidak ada yang dihapus')); }); },
+        form: function () { return HKModal.form({ title: 'Ubah cepat harga kamar', message: 'Isi harga baru per malam.', submitText: 'Simpan', fields: [
+            { name: 'nama', label: 'Nama tipe', required: true, value: 'Deluxe', maxlength: 100 },
+            { name: 'harga', label: 'Harga per malam (Rp)', type: 'number', required: true, min: 1, value: '' , hint: 'Contoh: 650000' },
+            { name: 'catatan', label: 'Catatan', type: 'textarea' } ] }).then(function (v) { say(v ? 'Form dikirim: ' + JSON.stringify(v) : 'Form dibatalkan'); }); },
+        loading: function () { var l = HKModal.loading('Menyimpan perubahan…'); setTimeout(function () { l.update('Hampir selesai…'); }, 1400); setTimeout(function () { l.close(); say('Loading selesai'); }, 3000); return Promise.resolve(); }
+    };
+    document.querySelectorAll('button.demo').forEach(function (b) { b.addEventListener('click', function () { act[b.getAttribute('data-t')](); }); });
+})();
+</script>
+</body>
+</html>

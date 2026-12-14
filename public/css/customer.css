@@ -1,0 +1,878 @@
+:root {
+    --navy: #142b35;
+    --navy-light: #203e49;
+    --gold: #c6a66b;
+    --gold-light: #f4ead7;
+    --cream: #f8f6f1;
+    --white: #ffffff;
+    --text: #263238;
+    --muted: #849197;
+    --border: #e9e7e0;
+    --shadow: 0 10px 35px rgba(20, 43, 53, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+}
+
+/* SIDEBAR */
+.sidebar {
+    min-height: 100vh;
+    background: linear-gradient(180deg, var(--navy), #10232b);
+    color: white;
+    position: relative;
+    padding-bottom: 25px;
+}
+
+.sidebar .brand {
+    padding: 30px 23px;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: white;
+}
+
+.sidebar .brand i {
+    color: var(--gold);
+    margin-right: 7px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #c5d0d4;
+    text-decoration: none;
+    padding: 14px 18px;
+    margin: 6px 13px;
+    border-radius: 10px;
+    transition: all .25s ease;
+}
+
+.sidebar a i {
+    font-size: 18px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: rgba(198, 166, 107, .16);
+    color: #f1d49d;
+}
+/* TRANSISI MENU CUSTOMER */
+.sidebar a {
+    cursor: pointer;
+}
+
+.sidebar a.active {
+    border-left: 3px solid var(--gold);
+}
+
+/* KONTEN MENU */
+.customer-section {
+    display: none;
+}
+
+.customer-section.active {
+    display: block;
+}
+
+.sidebar hr {
+    border-color: rgba(255,255,255,.15);
+    margin-top: 25px;
+    margin-bottom: 20px;
+}
+
+/* KONTEN UTAMA */
+.main-content {
+    padding: 35px;
+    min-width: 0;
+}
+
+.main-content h4 {
+    color: var(--navy);
+    letter-spacing: -.4px;
+}
+
+.main-content h5 {
+    color: var(--navy);
+}
+
+/* HEADER */
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.header-user .avatar {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gold-light);
+    color: var(--navy);
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+/* BANNER SAMBUTAN */
+.welcome-box {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(115deg, #142b35, #294954);
+    color: white;
+    border-radius: 22px;
+    padding: 38px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow);
+}
+
+.welcome-box::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    right: -65px;
+    top: -80px;
+    border: 1px solid rgba(198,166,107,.35);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 25px rgba(198,166,107,.04),
+        0 0 0 50px rgba(198,166,107,.04);
+    pointer-events: none;
+}
+
+.welcome-box h3 {
+    font-size: clamp(23px, 2.5vw, 32px);
+    font-weight: 750;
+    margin-bottom: 13px;
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-box p {
+    color: #d5e0e2 !important;
+    max-width: 550px;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-box .btn {
+    position: relative;
+    z-index: 1;
+}
+
+/* TOMBOL */
+.btn-primary {
+    background: var(--gold);
+    color: #192b30;
+    border: 1px solid var(--gold);
+    font-weight: 700;
+    padding: 11px 19px;
+    border-radius: 10px;
+    transition: all .25s ease;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: #d5b982;
+    border-color: #d5b982;
+    color: #192b30;
+    transform: translateY(-2px);
+}
+
+.btn-dark {
+    background: var(--navy);
+}
+
+/* KARTU STATISTIK */
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 25px;
+    height: 100%;
+    box-shadow: 0 4px 18px rgba(20,43,53,.025);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.stat-card p {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.stat-card h2 {
+    color: var(--navy);
+    font-size: 34px;
+    margin-top: 6px;
+}
+
+.stat-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    font-size: 23px;
+    background: var(--gold-light);
+    color: #96733c;
+    margin-bottom: 19px;
+}
+
+/* KARTU KONTEN */
+.content-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 27px;
+    margin-top: 28px;
+    box-shadow: 0 4px 18px rgba(20,43,53,.025);
+}
+
+.content-card h5 {
+    font-weight: 750;
+}
+
+/* TABEL RESERVASI */
+.table-responsive {
+    border-radius: 12px;
+}
+
+.table {
+    margin-bottom: 0;
+    white-space: nowrap;
+}
+
+.table thead th {
+    background: #f8f7f3;
+    color: #77848a;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    font-weight: 700;
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.table tbody td {
+    padding: 17px 16px;
+    vertical-align: middle;
+    color: #46565c;
+    border-color: #f0eee8;
+}
+
+.table tbody tr:hover td {
+    background: #fcfaf5;
+}
+
+/* PROFIL */
+.profile-box {
+    background: #faf9f5;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.profile-box small {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted) !important;
+}
+
+.profile-box p {
+    color: var(--navy);
+    overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+footer {
+    color: var(--muted) !important;
+    padding-top: 12px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 767px) {
+    .sidebar {
+        min-height: auto;
+        padding-bottom: 15px;
+    }
+
+    .sidebar .brand {
+        padding: 20px;
+    }
+
+    .sidebar a {
+        padding: 11px 15px;
+    }
+
+    .main-content {
+        padding: 20px 14px;
+    }
+
+    .welcome-box {
+        padding: 27px 22px;
+        border-radius: 17px;
+    }
+
+    .welcome-box::after {
+        opacity: .45;
+    }
+
+    .stat-card {
+        padding: 20px;
+    }
+
+    .stat-card h2 {
+        font-size: 29px;
+    }
+
+    .content-card {
+        padding: 18px 13px;
+    }
+
+    .profile-box {
+        padding: 18px;
+    }
+}
+
+#profil .form-label {
+    color: var(--navy);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+#profil .form-control {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background-color: #fff;
+}
+
+#profil .form-control:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(198, 166, 107, .15);
+}
+
+#profil .form-control[readonly] {
+    background-color: #f1f0eb;
+    color: #68767b;
+}
+
+/* =========================================
+   HOTELKU CUSTOMER DASHBOARD - POLISH
+   Warna asli tetap: navy, gold, cream
+========================================= */
+
+/* Sidebar lebih rapi */
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(198, 166, 107, .45) transparent;
+}
+
+.sidebar .brand {
+    padding-bottom: 34px;
+    font-size: 22px;
+}
+
+.sidebar a {
+    min-height: 47px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid transparent;
+}
+
+.sidebar a i {
+    width: 22px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.sidebar a.active {
+    background: rgba(198, 166, 107, .17);
+    border: 1px solid rgba(198, 166, 107, .22);
+    border-left: 3px solid var(--gold);
+    color: #f1d49d;
+}
+
+.sidebar a:hover {
+    transform: translateX(3px);
+    background: rgba(255, 255, 255, .07);
+}
+
+.sidebar a.active:hover {
+    background: rgba(198, 166, 107, .22);
+}
+
+/* Konten */
+.main-content {
+    padding: 32px clamp(18px, 3vw, 42px);
+}
+
+.main-content h4 {
+    font-size: 23px;
+    font-weight: 750;
+}
+
+.main-content h5 {
+    letter-spacing: -.25px;
+}
+
+/* Header akun */
+.header-user {
+    box-shadow: 0 4px 16px rgba(20, 43, 53, .04);
+    transition: box-shadow .25s ease;
+}
+
+.header-user:hover {
+    box-shadow: 0 7px 20px rgba(20, 43, 53, .08);
+}
+
+.header-user strong {
+    color: var(--navy);
+    font-size: 13px;
+}
+
+/* Banner sambutan */
+.welcome-box {
+    background:
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(198, 166, 107, .16),
+            transparent 34%
+        ),
+        linear-gradient(115deg, #142b35, #294954);
+    border: 1px solid rgba(198, 166, 107, .17);
+    box-shadow: 0 14px 32px rgba(20, 43, 53, .11);
+}
+
+.welcome-box p {
+    font-size: 14px;
+}
+
+/* Kartu statistik */
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border-bottom: 3px solid var(--gold);
+}
+
+.stat-card p {
+    color: var(--muted);
+    margin-top: auto;
+}
+
+.stat-card h2 {
+    font-size: 36px;
+    font-weight: 750;
+    letter-spacing: -1px;
+    margin-bottom: 0;
+}
+
+.stat-icon {
+    box-shadow: inset 0 0 0 1px rgba(198, 166, 107, .12);
+}
+
+/* Kartu konten */
+.content-card {
+    box-shadow: 0 6px 22px rgba(20, 43, 53, .035);
+    transition: box-shadow .25s ease;
+}
+
+.content-card:hover {
+    box-shadow: 0 10px 28px rgba(20, 43, 53, .065);
+}
+
+.content-card > .d-flex {
+    gap: 14px;
+}
+
+/* Tombol outline */
+.btn-outline-secondary {
+    border-color: #dedbd1;
+    color: var(--navy);
+    border-radius: 9px;
+    font-weight: 600;
+    transition: all .2s ease;
+}
+
+.btn-outline-secondary:hover {
+    color: var(--navy);
+    background: var(--gold-light);
+    border-color: var(--gold);
+}
+
+/* Tabel reservasi */
+.table thead th {
+    padding-top: 18px;
+    padding-bottom: 18px;
+}
+
+.table tbody td {
+    font-size: 13px;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Label status reservasi dan pembayaran */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 650;
+    white-space: normal;
+    line-height: 1.4;
+}
+
+.status-success {
+    color: #286749;
+    background: #e6f4eb;
+}
+
+.status-warning {
+    color: #89631f;
+    background: #fbf0d6;
+}
+
+.status-danger {
+    color: #a43f3f;
+    background: #fae7e5;
+}
+
+.status-neutral {
+    color: #56656c;
+    background: #edf0f1;
+}
+
+/* Profil */
+.profile-box {
+    background: linear-gradient(135deg, #fcfbf8, #f7f5ee);
+}
+
+.profile-box .fw-semibold {
+    line-height: 1.7;
+}
+
+/* Animasi ringan */
+@media (prefers-reduced-motion: no-preference) {
+    .stat-card,
+    .content-card,
+    .welcome-box,
+    .header-user {
+        animation: hotelkuFadeIn .4s ease both;
+    }
+
+    @keyframes hotelkuFadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(5px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+/* Responsif */
+@media (max-width: 767px) {
+    .sidebar {
+        position: relative;
+        top: auto;
+        height: auto;
+        overflow: visible;
+    }
+
+    .sidebar .brand {
+        padding: 20px 20px 15px;
+    }
+
+    .sidebar a {
+        margin-top: 4px;
+        margin-bottom: 4px;
+    }
+
+    .main-content {
+        padding: 22px 14px;
+    }
+
+    .header-user {
+        padding: 8px 10px;
+        gap: 8px;
+    }
+
+    .header-user .avatar {
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+    }
+
+    .main-content h4 {
+        font-size: 19px;
+    }
+
+    .stat-card {
+        min-height: 175px;
+    }
+
+    .content-card > .d-flex {
+        align-items: flex-start !important;
+    }
+}
+
+@media (max-width: 420px) {
+    .header-user .text-muted {
+        font-size: 11px !important;
+    }
+
+    .welcome-box .btn {
+        width: 100%;
+    }
+
+    .content-card > .d-flex {
+        flex-direction: column;
+    }
+}
+
+/* ==========================================
+   HOTELKU - SIDEBAR REFINEMENT
+   Warna asli tetap dipertahankan
+========================================== */
+
+.sidebar {
+    padding-left: 12px;
+    padding-right: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(198, 166, 107, .45) transparent;
+}
+
+.sidebar .brand {
+    padding: 30px 14px 34px;
+    font-size: 22px;
+    letter-spacing: 2px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 49px;
+    padding: 13px 15px;
+    margin: 5px 0;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 600;
+    transition:
+        background-color .25s ease,
+        color .25s ease,
+        transform .25s ease;
+}
+
+.sidebar a i {
+    width: 23px;
+    flex-shrink: 0;
+    text-align: center;
+    font-size: 18px;
+}
+
+.sidebar a.active {
+    background: rgba(198, 166, 107, .16);
+    border: 1px solid rgba(198, 166, 107, .25);
+    border-left: 3px solid var(--gold);
+    color: #f1d49d;
+}
+
+.sidebar a:hover {
+    transform: translateX(3px);
+    background: rgba(255, 255, 255, .07);
+    color: #f1d49d;
+}
+
+.sidebar a.active:hover {
+    background: rgba(198, 166, 107, .22);
+}
+
+.sidebar hr {
+    margin: 24px 4px 18px;
+    border-color: rgba(255, 255, 255, .14);
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.main-content {
+    padding: 32px clamp(20px, 3vw, 42px);
+}
+
+.main-content h4 {
+    font-size: 24px;
+    font-weight: 750;
+}
+
+.header-user {
+    box-shadow: 0 5px 20px rgba(20, 43, 53, .04);
+    transition: box-shadow .25s ease;
+}
+
+.header-user:hover {
+    box-shadow: 0 8px 24px rgba(20, 43, 53, .09);
+}
+
+.header-user strong {
+    color: var(--navy);
+    font-size: 13px;
+}
+
+/* ==========================================
+   BANNER SAMBUTAN
+========================================== */
+
+.welcome-box {
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(198, 166, 107, .13),
+            transparent 35%
+        ),
+        linear-gradient(115deg, #142b35, #294954);
+    border: 1px solid rgba(198, 166, 107, .15);
+    box-shadow: 0 14px 35px rgba(20, 43, 53, .10);
+}
+
+.welcome-box h3 {
+    font-size: clamp(24px, 2.4vw, 34px);
+    line-height: 1.35;
+    letter-spacing: -.7px;
+}
+
+.welcome-box p {
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* ==========================================
+   KARTU STATISTIK
+========================================== */
+
+.stat-card {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border-bottom: 3px solid var(--gold);
+    box-shadow: 0 5px 20px rgba(20, 43, 53, .035);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 13px 28px rgba(20, 43, 53, .09);
+}
+
+.stat-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+    margin-bottom: 18px;
+    box-shadow: inset 0 0 0 1px rgba(198, 166, 107, .12);
+}
+
+.stat-card p {
+    margin-bottom: 5px;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    font-size: 36px;
+    font-weight: 750;
+    letter-spacing: -1px;
+    margin-bottom: 0;
+}
+
+/* ==========================================
+   KARTU KONTEN DAN TABEL
+========================================== */
+
+.content-card {
+    box-shadow: 0 5px 22px rgba(20, 43, 53, .035);
+}
+
+.content-card h5 {
+    font-size: 17px;
+}
+
+.table thead th {
+    padding-top: 17px;
+    padding-bottom: 17px;
+}
+
+.table tbody td {
+    font-size: 13px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 767px) {
+    .sidebar {
+        min-height: auto;
+        padding: 0 14px 16px;
+    }
+
+    .sidebar .brand {
+        padding: 20px 8px;
+    }
+
+    .main-content {
+        padding: 22px 14px;
+    }
+
+    .main-content h4 {
+        font-size: 20px;
+    }
+
+    .welcome-box {
+        padding: 26px 22px;
+    }
+
+    .stat-card {
+        min-height: 170px;
+        padding: 20px;
+    }
+
+    .content-card {
+        padding: 20px 14px;
+    }
+}

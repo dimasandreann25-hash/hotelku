@@ -1,0 +1,10 @@
+# Hotelku di XAMPP (htdocs/hotel_reservasi): layani semuanya dari folder public/.
+# Lebih aman: arahkan DocumentRoot/VirtualHost langsung ke folder public/ (lihat README).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^$ public/ [L]
+    RewriteRule ^(?!public/)(.*)$ public/$1 [L]
+</IfModule>
+
+# Lindungi folder internal bila diakses langsung.
+RedirectMatch 403 ^/(?:.*/)?(app|config|storage|database|tests)(/|$)

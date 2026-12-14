@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<g fill="none" stroke="#EADCFB" stroke-opacity="0.085" stroke-width="1.0">
+<ellipse cx="32.0" cy="16.0" rx="9.92" ry="16.0"/><ellipse cx="32.0" cy="48.0" rx="9.92" ry="16.0"/>
+<ellipse cx="16.0" cy="32.0" rx="16.0" ry="9.92"/><ellipse cx="48.0" cy="32.0" rx="16.0" ry="9.92"/></g>
+<g fill="#EADCFB" fill-opacity="0.119"><circle cx="32.0" cy="32.0" r="1.6"/><circle cx="0" cy="0" r="1.6"/><circle cx="64" cy="0" r="1.6"/><circle cx="0" cy="64" r="1.6"/><circle cx="64" cy="64" r="1.6"/></g></svg>

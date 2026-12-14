@@ -1,0 +1,180 @@
+/* =====================================================================
+   HOTELKU — SISTEM POP-UP (hotelku-modal.css)
+   Dipakai bersama hotelku-modal.js. Mengikuti variabel tema Hotelku
+   (--gold, --surface, --text, ...) dan mode gelap html[data-theme="dark"].
+   Semua variabel punya nilai cadangan sehingga bisa dipakai di panel mana pun.
+   ===================================================================== */
+.hkm-overlay {
+    --hkm-gold: var(--gold, #B8870F);
+    --hkm-gold-deep: var(--ochre-700, #8A6409);
+    --hkm-surface: var(--surface, #FFFEFA);
+    --hkm-surface-2: var(--surface-2, #FAF3DC);
+    --hkm-text: var(--text, #3A2D0D);
+    --hkm-soft: var(--text-soft, #6A5C3A);
+    --hkm-border: var(--border, #EDE2C2);
+    --hkm-serif: var(--serif, 'Playfair Display', Georgia, 'Times New Roman', serif);
+    --hkm-accent: var(--hkm-gold);
+    --hkm-accent-soft: #F9F1D8;
+    --hkm-ease: cubic-bezier(.22, .8, .3, 1);
+
+    position: fixed; inset: 0; z-index: 10000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    background: rgba(38, 27, 4, .52);
+    -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+    animation: hkm-fade .2s ease-out both;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+html[data-theme="dark"] .hkm-overlay {
+    --hkm-surface: var(--surface, #211B0F);
+    --hkm-surface-2: var(--surface-2, #2A2213);
+    --hkm-text: var(--text, #EDE3C8);
+    --hkm-soft: var(--text-soft, #CDBF98);
+    --hkm-border: var(--border, #3A3018);
+    --hkm-accent-soft: #2D2411;
+    background: rgba(0, 0, 0, .66);
+}
+.hkm-overlay.hkm-leave { animation: hkm-fade-out .17s ease-in both; }
+.hkm-overlay.hkm-leave .hkm-dialog { animation: hkm-pop-out .17s ease-in both; }
+html.hkm-lock { overflow: hidden; }
+
+/* ---------- kartu dialog ---------- */
+.hkm-dialog {
+    position: relative;
+    width: 100%; max-width: 440px; max-height: calc(100vh - 40px); overflow: auto;
+    background: var(--hkm-surface); color: var(--hkm-text);
+    border: 1px solid var(--hkm-border); border-radius: 20px;
+    box-shadow: 0 40px 80px -28px rgba(40, 28, 2, .6), 0 2px 0 rgba(255, 255, 255, .6) inset;
+    padding: 34px 28px 24px; text-align: center;
+    animation: hkm-pop .32s var(--hkm-ease) both;
+}
+.hkm-dialog.hkm-wide { max-width: 520px; }
+.hkm-bar { position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--hkm-accent); border-radius: 20px 20px 0 0; }
+.hkm-x {
+    position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border: 0; border-radius: 50%;
+    background: transparent; color: var(--hkm-soft); font-size: 20px; line-height: 1; cursor: pointer;
+    transition: background .15s, color .15s;
+}
+.hkm-x:hover { background: var(--hkm-surface-2); color: var(--hkm-text); }
+
+/* ---------- ikon ---------- */
+.hkm-icon {
+    width: 76px; height: 76px; margin: 2px auto 16px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--hkm-accent-soft); color: var(--hkm-accent);
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--hkm-accent) 12%, transparent);
+    animation: hkm-icon-in .5s var(--hkm-ease) .08s both;
+}
+.hkm-icon svg { width: 38px; height: 38px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+
+.hkm-title { font-family: var(--hkm-serif); font-weight: 600; font-size: 1.4rem; line-height: 1.25; margin: 0 0 8px; color: var(--hkm-text); letter-spacing: .1px; }
+.hkm-msg { margin: 0 auto 16px; max-width: 36ch; color: var(--hkm-soft); font-size: .95rem; line-height: 1.55; white-space: pre-line; }
+
+/* ---------- rincian data ---------- */
+.hkm-details {
+    margin: 0 0 16px; padding: 4px 14px; text-align: left;
+    background: var(--hkm-surface-2); border: 1px solid var(--hkm-border); border-radius: 12px;
+}
+.hkm-details .hkm-row { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; font-size: .88rem; border-bottom: 1px dashed var(--hkm-border); }
+.hkm-details .hkm-row:last-child { border-bottom: 0; }
+.hkm-details dt { margin: 0; font-weight: 500; color: var(--hkm-soft); flex: 0 0 auto; }
+.hkm-details dd { margin: 0; font-weight: 600; color: var(--hkm-text); text-align: right; word-break: break-word; }
+.hkm-details .hkm-row.hkm-key dd { color: var(--hkm-accent); }
+
+.hkm-note {
+    margin: 0 0 16px; padding: 11px 14px; border-radius: 12px; text-align: left; font-size: .85rem; line-height: 1.5;
+    background: color-mix(in srgb, var(--hkm-accent) 11%, transparent);
+    border: 1px solid color-mix(in srgb, var(--hkm-accent) 35%, transparent);
+    color: var(--hkm-text);
+}
+.hkm-note strong { color: var(--hkm-accent); }
+
+/* ---------- tombol ---------- */
+.hkm-actions { display: flex; gap: 10px; justify-content: center; margin-top: 6px; }
+.hkm-btn {
+    flex: 1 1 0; min-width: 0; padding: 11px 16px; border-radius: 12px; border: 1px solid transparent;
+    font: 600 .92rem/1.2 inherit; font-family: inherit; cursor: pointer;
+    transition: transform .12s, box-shadow .2s, background .2s, opacity .2s;
+}
+.hkm-btn:active:not(:disabled) { transform: translateY(1px) scale(.99); }
+.hkm-btn:disabled { opacity: .55; cursor: not-allowed; }
+.hkm-btn:focus-visible, .hkm-x:focus-visible { outline: 3px solid color-mix(in srgb, var(--hkm-gold) 55%, transparent); outline-offset: 2px; }
+.hkm-btn-primary { color: #fff; background: linear-gradient(135deg, var(--hkm-gold), var(--hkm-gold-deep)); box-shadow: 0 10px 20px -12px rgba(138, 100, 9, .9); }
+.hkm-btn-danger  { color: #fff; background: linear-gradient(135deg, #c0392b, #8e1d14); box-shadow: 0 10px 20px -12px rgba(142, 29, 20, .9); }
+.hkm-btn-success { color: #fff; background: linear-gradient(135deg, #2f8f66, #1f6a4a); box-shadow: 0 10px 20px -12px rgba(31, 106, 74, .9); }
+.hkm-btn-ghost   { color: var(--hkm-text); background: transparent; border-color: var(--hkm-border); }
+.hkm-btn-ghost:hover:not(:disabled) { background: var(--hkm-surface-2); }
+.hkm-btn-primary:hover:not(:disabled), .hkm-btn-danger:hover:not(:disabled), .hkm-btn-success:hover:not(:disabled) { filter: brightness(1.07); }
+
+/* ---------- varian per jenis (tampilan sengaja dibedakan) ---------- */
+.hkm-type-success { --hkm-accent: #2f8f66; --hkm-accent-soft: #E3F4EB; }
+.hkm-type-success .hkm-icon svg path { stroke-dasharray: 30; stroke-dashoffset: 30; animation: hkm-draw .5s ease-out .3s forwards; }
+.hkm-type-error   { --hkm-accent: #b3261e; --hkm-accent-soft: #FBE9E7; }
+.hkm-type-error .hkm-icon { animation: hkm-icon-in .5s var(--hkm-ease) .08s both, hkm-shake .5s ease .5s 1; }
+.hkm-type-warning { --hkm-accent: #c47f0a; --hkm-accent-soft: #FFF3D4; }
+.hkm-type-warning .hkm-icon { animation: hkm-icon-in .5s var(--hkm-ease) .08s both, hkm-pulse 1.8s ease-in-out .6s infinite; }
+.hkm-type-danger  { --hkm-accent: #a11d14; --hkm-accent-soft: #FDE7E5; }
+.hkm-type-danger .hkm-bar { height: 8px; background: repeating-linear-gradient(-45deg, #a11d14 0 12px, #7c120b 12px 24px); }
+.hkm-type-danger .hkm-icon { animation: hkm-icon-in .5s var(--hkm-ease) .08s both, hkm-pulse 1.4s ease-in-out .6s infinite; }
+.hkm-type-info    { --hkm-accent: #2a6f97; --hkm-accent-soft: #E4F1F8; }
+.hkm-type-confirm { --hkm-accent: var(--hkm-gold); --hkm-accent-soft: color-mix(in srgb, var(--hkm-gold) 14%, var(--hkm-surface)); }
+.hkm-type-form    { --hkm-accent: var(--hkm-gold); --hkm-accent-soft: color-mix(in srgb, var(--hkm-gold) 14%, var(--hkm-surface)); }
+html[data-theme="dark"] .hkm-type-success { --hkm-accent: #4fc08d; --hkm-accent-soft: #14281f; }
+html[data-theme="dark"] .hkm-type-error   { --hkm-accent: #ef7b72; --hkm-accent-soft: #2d1614; }
+html[data-theme="dark"] .hkm-type-warning { --hkm-accent: #f0b04a; --hkm-accent-soft: #2d2411; }
+html[data-theme="dark"] .hkm-type-danger  { --hkm-accent: #ef6a60; --hkm-accent-soft: #2d1614; }
+html[data-theme="dark"] .hkm-type-info    { --hkm-accent: #6bb6dc; --hkm-accent-soft: #112431; }
+
+/* ---------- form modal ---------- */
+.hkm-form { text-align: left; margin: 0 0 14px; }
+.hkm-field { margin-bottom: 12px; }
+.hkm-field label { display: block; font-size: .82rem; font-weight: 600; color: var(--hkm-soft); margin-bottom: 5px; }
+.hkm-field .hkm-req { color: #b3261e; }
+.hkm-field input, .hkm-field select, .hkm-field textarea {
+    width: 100%; padding: 10px 12px; font: inherit; font-size: .92rem; color: var(--hkm-text);
+    background: var(--input, var(--hkm-surface)); border: 1px solid var(--hkm-border); border-radius: 10px;
+    transition: border-color .15s, box-shadow .15s;
+}
+.hkm-field textarea { min-height: 78px; resize: vertical; }
+.hkm-field input:focus, .hkm-field select:focus, .hkm-field textarea:focus { outline: 0; border-color: var(--hkm-gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--hkm-gold) 25%, transparent); }
+.hkm-field.hkm-invalid input, .hkm-field.hkm-invalid select, .hkm-field.hkm-invalid textarea { border-color: #b3261e; }
+.hkm-field-error { display: none; margin-top: 4px; font-size: .78rem; color: #b3261e; }
+.hkm-field.hkm-invalid .hkm-field-error { display: block; }
+.hkm-hint { margin-top: 3px; font-size: .75rem; color: var(--hkm-soft); }
+
+/* ---------- loading ---------- */
+.hkm-overlay.hkm-loading { background: rgba(38, 27, 4, .6); }
+.hkm-loading .hkm-dialog { max-width: 300px; padding: 30px 24px 26px; }
+.hkm-loading .hkm-bar { display: none; }
+.hkm-spinner {
+    width: 54px; height: 54px; margin: 0 auto 14px; border-radius: 50%;
+    border: 4px solid color-mix(in srgb, var(--hkm-gold) 22%, transparent); border-top-color: var(--hkm-gold);
+    animation: hkm-spin .85s linear infinite;
+}
+.hkm-loading .hkm-title { font-size: 1.05rem; margin-bottom: 2px; }
+.hkm-loading .hkm-msg { margin: 0 auto; font-size: .82rem; }
+
+/* ---------- animasi ---------- */
+@keyframes hkm-fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes hkm-fade-out { from { opacity: 1 } to { opacity: 0 } }
+@keyframes hkm-pop { from { opacity: 0; transform: translateY(14px) scale(.94) } to { opacity: 1; transform: none } }
+@keyframes hkm-pop-out { to { opacity: 0; transform: translateY(8px) scale(.96) } }
+@keyframes hkm-icon-in { from { opacity: 0; transform: scale(.4) rotate(-12deg) } to { opacity: 1; transform: none } }
+@keyframes hkm-draw { to { stroke-dashoffset: 0 } }
+@keyframes hkm-shake { 0%, 100% { transform: translateX(0) } 20% { transform: translateX(-6px) } 40% { transform: translateX(6px) } 60% { transform: translateX(-4px) } 80% { transform: translateX(4px) } }
+@keyframes hkm-pulse { 0%, 100% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--hkm-accent) 12%, transparent) } 50% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--hkm-accent) 5%, transparent) } }
+@keyframes hkm-spin { to { transform: rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) {
+    .hkm-overlay, .hkm-dialog, .hkm-icon, .hkm-icon svg path, .hkm-spinner { animation-duration: .01s !important; animation-iteration-count: 1 !important; }
+    .hkm-type-success .hkm-icon svg path { stroke-dashoffset: 0; }
+}
+
+/* ---------- ponsel: tampil sebagai lembar dari bawah ---------- */
+@media (max-width: 575.98px) {
+    .hkm-overlay { align-items: flex-end; padding: 0; }
+    .hkm-dialog, .hkm-dialog.hkm-wide { max-width: none; border-radius: 22px 22px 0 0; padding: 30px 20px calc(20px + env(safe-area-inset-bottom, 0px)); max-height: 92vh; animation-name: hkm-sheet; }
+    .hkm-bar { border-radius: 22px 22px 0 0; }
+    .hkm-actions { flex-direction: column-reverse; }
+    .hkm-loading .hkm-dialog { max-width: none; }
+    @keyframes hkm-sheet { from { opacity: .4; transform: translateY(60px) } to { opacity: 1; transform: none } }
+}

@@ -1,0 +1,10 @@
+# Hotelku: arahkan semua request non-berkas ke front controller.
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L,QSA]
+
+# Jangan eksekusi PHP di folder unggahan.
+<IfModule mod_rewrite.c>
+    RewriteRule ^uploads/.*\.(php|phtml|phar)$ - [F,L]
+</IfModule>

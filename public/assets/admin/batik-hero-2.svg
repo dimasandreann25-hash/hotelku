@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 360" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="0.3">
+<stop offset="0" stop-color="#6E4F03"/><stop offset=".45" stop-color="#A67C08"/><stop offset="1" stop-color="#D9A81C"/></linearGradient>
+<radialGradient id="glow" cx=".85" cy=".2" r=".6"><stop offset="0" stop-color="#FFF0B0" stop-opacity=".55"/><stop offset="1" stop-color="#FFF0B0" stop-opacity="0"/></radialGradient>
+<pattern id="parang" width="72" height="72" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+<path d="M0 36 C12 4 26 4 36 36 S60 68 72 36" fill="none" stroke="#2E1F00" stroke-opacity=".20" stroke-width="5" stroke-linecap="round"/>
+<path d="M0 36 C12 4 26 4 36 36 S60 68 72 36" fill="none" stroke="#FFE9A0" stroke-opacity=".22" stroke-width="1.6" stroke-linecap="round" transform="translate(0 7)"/>
+<circle cx="18" cy="60" r="2.2" fill="#FFE9A0" fill-opacity=".32"/><circle cx="54" cy="12" r="2.2" fill="#FFE9A0" fill-opacity=".32"/>
+</pattern>
+<linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2A1B00" stop-opacity=".6"/><stop offset=".55" stop-color="#2A1B00" stop-opacity=".12"/><stop offset="1" stop-color="#2A1B00" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1600" height="360" fill="url(#bg)"/>
+<rect width="1600" height="360" fill="url(#parang)"/>
+<rect width="1600" height="360" fill="url(#glow)"/>
+<g transform="translate(1390 190)" fill="none" stroke="#FFF1BF" stroke-opacity=".5" stroke-width="3">
+    <ellipse cx="0" cy="-90" rx="58" ry="88"/><ellipse cx="0" cy="90" rx="58" ry="88"/>
+    <ellipse cx="-90" cy="0" rx="88" ry="58"/><ellipse cx="90" cy="0" rx="88" ry="58"/>
+    <circle r="22" fill="#FFF1BF" fill-opacity=".35"/><circle r="8" fill="#FFF1BF" fill-opacity=".8"/>
+    <circle r="190" stroke-dasharray="2 10" stroke-opacity=".45"/></g><path transform="translate(1000 260) scale(1.1)" d="M-120 40 C-150 40 -150 -10 -105 -12 C-100 -55 -45 -62 -25 -30 C-5 -75 70 -68 78 -20 C125 -28 150 30 112 40 C95 70 40 70 20 48 C-5 74 -70 74 -90 46 C-100 52 -112 46 -120 40 Z" fill="none" stroke="#FFF1BF" stroke-opacity="0.55" stroke-width="2.73" stroke-linejoin="round"/>
+<path transform="translate(1000 260) scale(0.902)" d="M-120 40 C-150 40 -150 -10 -105 -12 C-100 -55 -45 -62 -25 -30 C-5 -75 70 -68 78 -20 C125 -28 150 30 112 40 C95 70 40 70 20 48 C-5 74 -70 74 -90 46 C-100 52 -112 46 -120 40 Z" fill="none" stroke="#FFE08A" stroke-opacity="0.5" stroke-width="3.33" stroke-linejoin="round"/>
+<path transform="translate(1000 260) scale(0.7040000000000001)" d="M-120 40 C-150 40 -150 -10 -105 -12 C-100 -55 -45 -62 -25 -30 C-5 -75 70 -68 78 -20 C125 -28 150 30 112 40 C95 70 40 70 20 48 C-5 74 -70 74 -90 46 C-100 52 -112 46 -120 40 Z" fill="none" stroke="#FFF1BF" stroke-opacity="0.45" stroke-width="4.26" stroke-linejoin="round"/>
+<path transform="translate(1000 260) scale(0.5060000000000001)" d="M-120 40 C-150 40 -150 -10 -105 -12 C-100 -55 -45 -62 -25 -30 C-5 -75 70 -68 78 -20 C125 -28 150 30 112 40 C95 70 40 70 20 48 C-5 74 -70 74 -90 46 C-100 52 -112 46 -120 40 Z" fill="none" stroke="#FFE08A" stroke-opacity="0.4" stroke-width="5.93" stroke-linejoin="round"/>
+<path transform="translate(1000 260) scale(0.30800000000000005)" d="M-120 40 C-150 40 -150 -10 -105 -12 C-100 -55 -45 -62 -25 -30 C-5 -75 70 -68 78 -20 C125 -28 150 30 112 40 C95 70 40 70 20 48 C-5 74 -70 74 -90 46 C-100 52 -112 46 -120 40 Z" fill="none" stroke="#FFF1BF" stroke-opacity="0.35" stroke-width="9.74" stroke-linejoin="round"/>
+<rect width="1600" height="360" fill="url(#shade)"/>
+</svg>

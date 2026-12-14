@@ -1,0 +1,96 @@
+/* =====================================================================
+   HOTELKU - Halaman masuk & daftar (satu pintu untuk semua peran)
+   "Modern Luxury Bali Beach Resort - A Touch of Indonesian Heritage"
+   Dipakai: auth/login.php (body.auth-login), auth/register.php (body.auth-register)
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+body.auth-login, body.auth-register {
+    --ink: #123A55; --ink-soft: #4E6E85; --muted: #7C97AA; --line: #E3EDF3;
+    --sun: #F5A54B; --sun-2: #E8754A; --sea: #2589C8; --sea-2: #4FB3E6;
+    --ivory: #FFFBF4; --gold: #E8A83E;
+    --serif: 'Playfair Display', Georgia, serif; --sans: 'Plus Jakarta Sans', 'Poppins', system-ui, sans-serif;
+    margin: 0; min-height: 100vh; font-family: var(--sans); color: var(--ink); background: var(--ivory);
+}
+body.auth-login *, body.auth-register * { box-sizing: border-box; }
+
+/* ---------- Kerangka dua panel ---------- */
+.login-wrapper, .register-wrapper { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); background: var(--ivory); }
+.hotel-side, .register-visual { position: sticky; top: 0; align-self: start; height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 56px 60px 64px; color: #fff; overflow: hidden;
+    background: linear-gradient(0deg, rgba(9,42,68,.8) 0%, rgba(9,42,68,.24) 46%, rgba(9,42,68,0) 70%), url("scene-brand.svg") 64% 50% / cover no-repeat, #2F8FC7; }
+.hotel-side::after, .register-visual::after { content: ""; position: absolute; left: 0; right: 0; bottom: 18px; height: 18px; background: url("patra-gold-light.svg") center / auto 18px repeat-x; opacity: .75; }
+.hotel-content, .visual-content { position: relative; z-index: 2; max-width: 560px; padding-bottom: 14px; }
+.hotel-tag, .small-title { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; font-size: .72rem; font-weight: 800; letter-spacing: .26em; text-transform: uppercase; color: #FFE3BC; }
+.hotel-tag::before, .small-title::before { content: ""; width: 18px; height: 18px; background: url("frangipani-gold.svg") center / contain no-repeat; }
+.hotel-side h1, .visual-content h1 { margin: 0 0 16px; font: 700 clamp(2.1rem, 4.2vw, 3.5rem)/1.1 var(--serif); text-shadow: 0 4px 28px rgba(5,30,50,.5); }
+.hotel-side h1 span, .visual-content h1 span { color: #FFD9A6; font-style: italic; font-weight: 500; }
+.gold-line { width: 96px; height: 3px; margin: 0 0 18px; border-radius: 3px; background: linear-gradient(90deg, var(--gold), rgba(232,168,62,0)); }
+.hotel-side p, .visual-content p { max-width: 46ch; margin: 0 0 24px; font-size: 1rem; line-height: 1.75; color: #EAF6FD; text-shadow: 0 1px 12px rgba(5,30,50,.5); }
+.visual-footer { position: relative; z-index: 2; display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: .86rem; color: #FFE9CC; }
+.visual-footer i { color: #FFD08A; }
+.register-visual .brand { position: relative; z-index: 2; margin-bottom: auto; display: inline-flex; align-items: center; gap: 12px; font: 700 1.25rem var(--serif); letter-spacing: .14em; color: #fff; }
+.register-visual .brand i { display: none; }
+.register-visual .brand::before { content: ""; width: 44px; height: 44px; border-radius: 14px; background: url("frangipani.svg") center / 30px no-repeat, linear-gradient(145deg, #4FB3E6, #1B6FA6); box-shadow: 0 12px 22px -10px rgba(0,0,0,.5); }
+
+/* ---------- Panel formulir ---------- */
+.login-side, .register-form-section { display: flex; align-items: center; justify-content: center; padding: 48px 40px;
+    background: radial-gradient(700px 420px at 100% 0%, rgba(255,196,138,.28), transparent 62%), radial-gradient(600px 400px at 0% 100%, rgba(79,179,230,.18), transparent 62%), var(--ivory); }
+.login-card { position: relative; width: 100%; max-width: 460px; padding: 40px 38px 32px; border: 1px solid var(--line); border-radius: 30px; background: rgba(255,255,255,.94); box-shadow: 0 40px 80px -44px rgba(18,58,85,.5); }
+.login-card::before { content: ""; position: absolute; left: 30px; right: 30px; top: 0; height: 4px; border-radius: 0 0 6px 6px; background: linear-gradient(90deg, var(--sea), var(--sea-2), var(--gold)); }
+.login-card .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; font: 700 1.35rem var(--serif); letter-spacing: .14em; color: var(--ink); }
+.login-card .brand::before { content: ""; width: 46px; height: 46px; border-radius: 15px; background: url("frangipani.svg") center / 32px no-repeat, linear-gradient(145deg, #4FB3E6, #1B6FA6); box-shadow: 0 12px 22px -10px rgba(27,111,166,.7); }
+.login-card .brand span { color: var(--sun-2); }
+.welcome { font-size: .7rem; font-weight: 800; letter-spacing: .26em; color: var(--sea); }
+.login-card h2 { margin: 6px 0 8px; font: 700 2rem var(--serif); color: var(--ink); }
+.subtitle { margin: 0 0 24px; font-size: .92rem; line-height: 1.65; color: var(--ink-soft); }
+
+/* register: bagian kanan berupa kolom (judul, alert, form) */
+.register-form-section { flex-direction: column; align-items: center; padding: 44px 40px; }
+.register-form-section > * { width: 100%; max-width: 520px; }
+.register-form-section > form { padding: 34px 34px 28px; border: 1px solid var(--line); border-radius: 28px; background: rgba(255,255,255,.94); box-shadow: 0 40px 80px -44px rgba(18,58,85,.5); }
+.form-heading { margin-bottom: 18px; }
+.form-heading h2 { margin: 4px 0 6px; font: 700 2rem var(--serif); color: var(--ink); }
+.form-heading p { margin: 0; font-size: .92rem; color: var(--ink-soft); }
+.tagline { font-size: .7rem; font-weight: 800; letter-spacing: .26em; color: var(--sea); }
+
+/* ---------- Kolom isian ---------- */
+.form-label { display: block; margin: 0 0 7px; font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.input-box, .input-group-custom { position: relative; margin-bottom: 16px; }
+.input-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--sea); font-size: .95rem; pointer-events: none; z-index: 2; }
+.input-box .form-control, .input-group-custom .form-control, .register-form-section .form-control { width: 100%; height: 52px; padding: 0 46px; border: 1.5px solid var(--line); border-radius: 16px; background: #F8FCFF; font: 500 .95rem var(--sans); color: var(--ink); transition: .2s; }
+.register-form-section textarea.form-control { height: auto; min-height: 84px; padding: 14px 16px 14px 46px; }
+.input-box .form-control:focus, .input-group-custom .form-control:focus, .register-form-section .form-control:focus { outline: 0; border-color: var(--sea-2); background: #fff; box-shadow: 0 0 0 4px rgba(79,179,230,.22); }
+.toggle-password, .password-toggle { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: var(--muted); cursor: pointer; z-index: 2; }
+.toggle-password:hover, .password-toggle:hover { color: var(--sea); }
+.password-meter { height: 5px; margin-top: 8px; border-radius: 10px; background: #E6EEF4; overflow: hidden; }
+.password-meter span { display: block; height: 100%; width: 0; border-radius: 10px; transition: .3s; background: var(--gold); }
+.password-info { margin: 5px 0 14px; font-size: .72rem; color: var(--muted); }
+
+/* ---------- Tombol & tautan ---------- */
+.btn-login, .btn-register { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 54px; margin-top: 8px; border: 0; border-radius: 999px; cursor: pointer;
+    font: 800 .86rem var(--sans); letter-spacing: .12em; color: #fff; background: linear-gradient(135deg, var(--sun), var(--sun-2)); box-shadow: 0 20px 30px -16px rgba(232,117,74,.85), inset 0 1px 0 rgba(255,255,255,.4); transition: .22s; }
+.btn-login:hover, .btn-register:hover { transform: translateY(-2px); box-shadow: 0 26px 34px -16px rgba(232,117,74,.95), inset 0 1px 0 rgba(255,255,255,.5); }
+.register, .login-text { margin-top: 22px; text-align: center; font-size: .9rem; color: var(--ink-soft); }
+.register a, .login-text a, .back-home { color: var(--sea); font-weight: 700; text-decoration: none; }
+.register a:hover, .login-text a:hover, .back-home:hover { color: var(--sun-2); }
+.back-home { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: .85rem; }
+.footer { margin-top: 26px; padding-top: 18px; border-top: 1px dashed var(--line); text-align: center; font-size: .72rem; line-height: 1.7; color: var(--muted); }
+.error-message, .alert { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 18px; padding: 13px 16px; border: 1px solid transparent; border-radius: 16px; font-size: .88rem; }
+.error-message, .alert-danger { background: #FDECE8; color: #9B2C1E; border-color: #F6CBC2; }
+.alert-success { background: #E2F6EC; color: #0F6B49; border-color: #BFE6D2; }
+
+/* ---------- Legenda peran (halaman masuk) ---------- */
+.role-legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.role-legend li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; background: rgba(9,42,68,.35); backdrop-filter: blur(6px); font-size: .76rem; font-weight: 700; color: #fff; }
+.role-legend i { width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 3px rgba(255,255,255,.25); }
+
+/* ---------- Responsif ---------- */
+@media (max-width: 960px) {
+    .login-wrapper, .register-wrapper { grid-template-columns: 1fr; }
+    .hotel-side, .register-visual { position: relative; height: auto; min-height: 360px; padding: 36px 28px 48px; }
+    .hotel-side p, .visual-content p, .role-legend { display: none; }
+    .login-side, .register-form-section { padding: 0 16px 36px; margin-top: -34px; position: relative; z-index: 3; }
+    .login-card { padding: 32px 24px 26px; }
+    .register-form-section > form { padding: 26px 22px 22px; }
+}
+@media (prefers-reduced-motion: reduce) { body.auth-login *, body.auth-register * { transition: none !important; } }

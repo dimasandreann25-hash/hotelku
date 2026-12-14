@@ -1,0 +1,98 @@
+/* =====================================================================
+   HOTELKU - Beranda publik (index.php)
+   Lapisan desain "Modern Luxury Bali Beach Resort": dimuat setelah gaya
+   bawaan halaman dan menimpa tampilannya. Markup dan fungsi tidak berubah.
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+body.hk {
+    --navy: #123A55; --gold: #E8A83E; --gold-soft: #FFD9A6; --ivory: #FFF9EF; --stone: #5E7A8E; --line: #E7EEF3;
+    --sea: #2589C8; --sea-2: #4FB3E6; --sun: #F5A54B; --sun-2: #E8754A;
+    --scene: url("scene-brand.svg"); --patra: url("patra-blue.svg"); --patra-lt: url("patra-gold-light.svg");
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #fff;
+}
+.hk h1, .hk h2, .hk h3, .hk .brand { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; }
+.hk a:focus-visible, .hk button:focus-visible, .hk input:focus-visible { outline-color: var(--sea-2); }
+
+/* ---------- Tombol ---------- */
+.btn-hk, .btn-hk-line { padding: 13px 30px; border-radius: 999px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; letter-spacing: .08em; }
+.btn-hk { background: linear-gradient(135deg, var(--sun), var(--sun-2)); border: 0; color: #fff; box-shadow: 0 18px 28px -16px rgba(232,117,74,.9); }
+.btn-hk:hover { background: linear-gradient(135deg, #F8B45F, #EE8458); color: #fff; transform: translateY(-2px); }
+.btn-hk-line { color: var(--navy); border: 1.5px solid #BFE0F1; }
+.btn-hk-line:hover { background: var(--sea); border-color: var(--sea); color: #fff; }
+
+/* ---------- Navbar ---------- */
+.hk-nav { padding: 18px 0; background: linear-gradient(180deg, rgba(8,48,78,.55), rgba(8,48,78,0)); }
+.hk-nav .brand { display: inline-flex; align-items: center; gap: 12px; font-size: 1.6rem; letter-spacing: .2em; }
+.hk-nav .brand::before { content: ""; width: 42px; height: 42px; border-radius: 14px; background: url("frangipani.svg") center / 30px no-repeat, linear-gradient(145deg, #4FB3E6, #1B6FA6); box-shadow: 0 10px 20px -8px rgba(0,0,0,.45); }
+.hk-nav .nav-link { font-weight: 600; letter-spacing: .12em; }
+.hk-nav .nav-link:hover { color: var(--gold-soft); }
+.hk-nav .btn-hk-line { padding: 9px 22px; border-color: rgba(255,255,255,.75); }
+.hk-nav .btn-hk-line:hover { background: #fff; border-color: #fff; color: var(--navy); }
+.hk-nav.is-solid { background: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); box-shadow: 0 12px 30px -22px rgba(18,58,85,.5); }
+.hk-nav.is-solid::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 10px; background: var(--patra) center / auto 10px repeat-x; opacity: .35; pointer-events: none; }
+.hk-nav.is-solid .brand, .hk-nav.is-solid .nav-link { color: var(--navy); }
+.hk-nav.is-solid .nav-link:hover { color: var(--sea); }
+.hk-nav.is-solid .btn-hk-line { border-color: #BFE0F1; color: var(--navy); }
+.hk-nav.is-solid .btn-hk-line:hover { background: var(--sea); border-color: var(--sea); color: #fff; }
+
+/* ---------- Hero: senja di tepi laut Bali ---------- */
+.hero { background: linear-gradient(0deg, rgba(8,48,78,.5), rgba(8,48,78,0) 45%), linear-gradient(90deg, rgba(8,48,78,.55), rgba(8,48,78,.1) 60%), var(--scene) 62% 50% / cover no-repeat, #2F8FC7; }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 110px; background: url("wave-white.svg") bottom / 100% 100% no-repeat; pointer-events: none; }
+.hero > div { position: relative; z-index: 2; }
+.hero h1 { font-weight: 600; font-size: clamp(2.6rem, 6.6vw, 5.4rem); text-shadow: 0 6px 34px rgba(5,30,50,.5); }
+.hero h1::before { content: ""; display: block; width: 130px; height: 14px; margin: 0 auto 22px; background: var(--patra-lt) center / auto 14px repeat-x; opacity: .85; }
+.hero p { text-shadow: 0 1px 14px rgba(5,30,50,.55); }
+.hero .btn-hk-line { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.7); backdrop-filter: blur(6px); }
+.hero .btn-hk-line:hover { background: #fff; color: var(--navy); }
+
+/* ---------- Pencarian ---------- */
+.booking .bar { border: 1px solid var(--line); border-top: 0; border-radius: 28px; box-shadow: 0 34px 60px -30px rgba(18,58,85,.45); overflow: hidden; position: relative; }
+.booking .bar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--sea), var(--sea-2) 55%, var(--sun)); }
+.field label { color: var(--sea); font-weight: 700; }
+.field .form-control, .field .form-select { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; color: var(--navy); }
+.booking .go { background: linear-gradient(135deg, var(--sea-2), var(--sea) 60%, #1B6FA6); font-weight: 800; letter-spacing: .16em; }
+.booking .go:hover { background: linear-gradient(135deg, #63C0EE, #2E94D4 60%, #1F78B2); }
+.booking .ringkas { background: linear-gradient(90deg, #FFF4E4, #FFF9EF); }
+
+/* ---------- Judul bagian ---------- */
+.sec-head .rule { width: 150px; height: 14px; background: var(--patra) center / auto 14px repeat-x; opacity: .9; }
+.sec-head h2 { font-weight: 600; color: var(--navy); }
+
+/* ---------- Akomodasi ---------- */
+.room .pic { border-radius: 30px; box-shadow: 0 34px 56px -32px rgba(18,58,85,.5); background: var(--scene) 40% 60% / cover no-repeat; }
+.room .cap { border-radius: 0 18px 0 0; background: rgba(8,48,78,.78); }
+.room .sesuai { border-radius: 30px 0 18px 0; background: linear-gradient(135deg, var(--sun), var(--sun-2)); }
+.room .kat { color: var(--sea); }
+.room dl { border-top: 1px dashed #BFE0F1; }
+.room dl div { border-bottom: 1px dashed #D3E8F4; }
+.room .harga .angka { color: var(--navy); font-family: 'Playfair Display', Georgia, serif; }
+.room .harga .total { color: var(--sun-2); font-weight: 600; }
+
+/* ---------- Fasilitas ---------- */
+.fasilitas { background: linear-gradient(180deg, #FFF9EF, #FDF3E1); position: relative; }
+.fac { padding: 14px 28px; }
+.fac svg { width: 66px; height: 66px; padding: 16px; border-radius: 50%; stroke: #fff; stroke-width: 1.6; background: linear-gradient(145deg, var(--sea-2), var(--sea)); box-shadow: 0 14px 24px -12px rgba(27,111,166,.7); }
+.fac:nth-child(2) svg { background: linear-gradient(145deg, #FFC27A, var(--sun-2)); box-shadow: 0 14px 24px -12px rgba(232,117,74,.7); }
+.fac:nth-child(3) svg { background: linear-gradient(145deg, #4CC79A, #1E9A70); box-shadow: 0 14px 24px -12px rgba(30,154,112,.7); }
+.fac:nth-child(4) svg { background: linear-gradient(145deg, #A9A4F0, #7468D8); box-shadow: 0 14px 24px -12px rgba(116,104,216,.7); }
+.fac h3 { color: var(--navy); }
+
+/* ---------- Tentang ---------- */
+.about .img { background: linear-gradient(0deg, rgba(8,48,78,.25), rgba(8,48,78,0) 50%), var(--scene) 56% 55% / cover no-repeat, #2F8FC7; }
+.about .txt { background: linear-gradient(160deg, #1B6FA6 0%, #123A55 100%); position: relative; }
+.about .txt::after { content: ""; position: absolute; left: 0; right: 0; bottom: 18px; height: 16px; background: var(--patra-lt) center / auto 16px repeat-x; opacity: .5; }
+.about .btn-hk-line { border-color: var(--gold-soft); }
+
+/* ---------- Footer ---------- */
+.foot { position: relative; background: linear-gradient(180deg, #1F7FBA 0%, #0C3550 100%); color: rgba(255,255,255,.78); padding-top: 96px; overflow: hidden; }
+.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 70px; background: url("wave-white.svg") top / 100% 100% no-repeat; transform: scaleY(-1); }
+.foot::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: url("reef.svg") bottom center / cover no-repeat; opacity: .16; pointer-events: none; }
+.foot .container { position: relative; z-index: 1; }
+.foot .brand { display: inline-flex; align-items: center; gap: 12px; }
+.foot .brand::before { content: ""; width: 40px; height: 40px; border-radius: 13px; background: url("frangipani.svg") center / 28px no-repeat, linear-gradient(145deg, #4FB3E6, #1B6FA6); }
+.foot h4 { color: var(--gold-soft); font-weight: 800; }
+.foot a.l:hover { color: var(--gold-soft); }
+
+@media (max-width: 991px) { .hk-nav { background: rgba(8,48,78,.92); } .hk-nav.is-solid { background: rgba(255,255,255,.96); } }
+@media (max-width: 760px) { .room .pic { border-radius: 24px; } .about .txt { padding: 60px 8% 70px; } }

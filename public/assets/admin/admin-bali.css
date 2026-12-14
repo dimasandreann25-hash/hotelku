@@ -1,0 +1,169 @@
+/* =====================================================================
+   HOTELKU ADMIN - Executive Console (Kuning Keemasan Tua)
+   Lapisan desain "Modern Luxury Bali Beach Resort": dimuat setelah
+   batik-theme.css dan menimpa tampilannya. Struktur dan fungsi tidak berubah.
+   Aset bersama: ../../assets/brand/
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --sans: 'Plus Jakarta Sans', 'Inter', system-ui, 'Segoe UI', Arial, sans-serif;
+    --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+
+    --navy: #3A2A08;
+    --navy-light: #5C430C;
+    --gold: #B8860B;
+    --gold-light: #F1DFA6;
+    --gold-soft: #FBF1D2;
+    --background: #FAF5E6;
+    --text: #33260A;
+    --text-soft: #6A5A30;
+    --muted: #8D7E58;
+    --border: #EADBB0;
+    --surface: #FFFEF9;
+    --surface-2: #FBF3DC;
+    --hover: #FFF8E4;
+    --input: #FFFEFA;
+    --shadow-card: 0 1px 0 rgba(255,255,255,.9) inset, 0 22px 42px -30px rgba(120,84,6,.5);
+    --shadow-pop: 0 36px 70px -26px rgba(48,32,2,.6);
+
+    --scene: url("../../assets/brand/scene-admin.svg");
+    --patra: url("../../assets/brand/patra-gold.svg");
+    --patra-lt: url("../../assets/brand/patra-gold-light.svg");
+    --hero-ov: linear-gradient(95deg, rgba(22,14,2,.88) 0%, rgba(22,14,2,.52) 48%, rgba(22,14,2,0) 86%);
+    --gold-grad: linear-gradient(180deg, #E9BE45 0%, #BC8A0E 100%);
+    --gold-shadow: 0 16px 24px -14px rgba(150,104,6,.95), inset 0 1px 0 rgba(255,255,255,.4);
+    --r-card: 18px; --r-ctl: 12px;
+}
+html[data-theme="dark"] {
+    --navy: #F6E7B8; --navy-light: #E7D08A; --gold: #E0B54A; --gold-soft: #2D2411;
+    --background: #120D05; --text: #EEE3C4; --text-soft: #CFC095; --muted: #A39574; --border: #3B3018;
+    --surface: #1D170B; --surface-2: #261E0F; --hover: #2A2213; --input: #17120A;
+    --patra: url("../../assets/brand/patra-gold-light.svg");
+}
+
+/* ---------- Dasar ---------- */
+html body { font-family: var(--sans); color: var(--text); background-color: var(--background);
+    background-image: radial-gradient(900px 480px at 100% -10%, rgba(233,190,69,.24), transparent 60%), radial-gradient(700px 420px at -10% 110%, rgba(255,226,150,.2), transparent 60%), url("batik-kawung-gold.svg");
+    background-size: auto, auto, 80px 80px; }
+html[data-theme="dark"] body { background-image: radial-gradient(900px 480px at 100% -10%, rgba(224,181,74,.12), transparent 60%), url("batik-kawung-dark.svg"); background-size: auto, 80px 80px; }
+html body h1, html body h2, html body h3, html body h4, html body h5 { font-family: var(--serif); }
+html body .bt-progress { background: linear-gradient(90deg, #8A6409, #F1DFA6, #C99A1E); }
+
+/* ---------- Sidebar: ruang kendali espresso + emas ---------- */
+html body .sidebar {
+    background-color: #17100A;
+    background-image: radial-gradient(420px 300px at 0% 0%, rgba(233,190,69,.2), transparent 66%), url("batik-kawung-dark.svg"), linear-gradient(176deg, #241A0B 0%, #17100A 52%, #0E0A05 100%);
+    background-size: auto, 64px 64px, auto;
+    border-right: 1px solid rgba(241,223,166,.14);
+    box-shadow: 20px 0 54px -32px rgba(20,12,0,.75);
+}
+html body .sidebar .brand::after { height: 14px; background: var(--patra-lt) left center / auto 14px repeat-x; opacity: .7; filter: none; }
+html body .sidebar .brand-icon { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 15px; border: 1px solid rgba(241,223,166,.45);
+    background: linear-gradient(145deg, #3A2A0C, #1B1306); box-shadow: 0 12px 22px -10px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,235,170,.25); }
+html body .sidebar .brand-icon i { display: none; }
+html body .sidebar .brand-icon::before { content: ""; width: 34px; height: 34px; background: url("../../assets/brand/frangipani-gold.svg") center / contain no-repeat; filter: drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
+html body .sidebar .brand-name { font: 700 20px/1 var(--serif); letter-spacing: 3.6px; color: #F6E7B8; }
+html body .sidebar .brand-subtitle { color: #BBA569; font-size: 9px; font-weight: 700; letter-spacing: 3px; }
+html body .sidebar .menu-label { color: #BBA569; font-weight: 700; letter-spacing: 2.6px; opacity: 1; }
+html body .sidebar .menu-label::after { background: linear-gradient(90deg, rgba(241,223,166,.3), transparent); }
+html body .sidebar .nav-link { color: #E3D6AE; font-weight: 600; border-radius: 13px; }
+html body .sidebar .nav-link i { color: #D9B04A; }
+html body .sidebar .nav-link:hover { background: rgba(241,223,166,.1); color: #FFF3CC; }
+html body .sidebar .nav-link:hover i { color: #F6D77A; }
+html body .sidebar .nav-link.active { background: linear-gradient(100deg, #F8E9B8 0%, #E5BD52 100%); color: #2A1B05; font-weight: 800;
+    box-shadow: 0 16px 26px -14px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.6); }
+html body .sidebar .nav-link.active i { color: #6B4D07; }
+html body .sidebar .nav-link.active::after { background: #8A6409; }
+html body .sidebar .sidebar-divider { border-color: rgba(241,223,166,.16); opacity: 1; }
+html body .sidebar .logout-link { color: #F0D7D0; }
+html body .sidebar .logout-link:hover { background: rgba(190,60,70,.28); color: #fff; }
+html body .sidebar .sidebar-bottom::before {
+    content: ""; display: block; height: 122px; margin-bottom: 12px; border-radius: 16px; border: 1px solid rgba(241,223,166,.28);
+    background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(10,6,0,.5)), var(--scene) 64% 46% / cover no-repeat;
+    box-shadow: 0 18px 30px -18px rgba(0,0,0,.7);
+}
+html body.sidebar-collapsed .sidebar .sidebar-bottom::before { display: none; }
+
+/* ---------- Topbar = banner emas senja ---------- */
+html body .topbar {
+    min-height: 136px; border-radius: 26px; border: 0; color: #fff;
+    background: var(--hero-ov), var(--scene) 72% 60% / cover no-repeat, #3A2A08;
+    box-shadow: 0 34px 60px -36px rgba(80,56,4,.9);
+}
+html body .topbar::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255,235,170,.28), inset 0 -80px 90px -64px rgba(0,0,0,.5); }
+html body .topbar::after { left: 0; right: 0; bottom: 14px; height: 16px; background: var(--patra-lt) center / auto 16px repeat-x; filter: none; opacity: .5; }
+html body .topbar h2 { font: 700 clamp(24px, 2.7vw, 34px)/1.15 var(--serif); color: #fff; }
+html body .topbar .topbar-description { color: rgba(255,246,216,.94); }
+html body .topbar .date-badge, html body .topbar .admin-profile { background: rgba(14,9,2,.38); border: 1px solid rgba(255,235,170,.35); }
+html body .topbar .admin-avatar { background: linear-gradient(145deg, #E9BE45, #8A6409); color: #2A1B05; border: 2px solid rgba(255,243,204,.6); }
+
+/* ---------- Banner sambutan (dashboard) ---------- */
+html body .welcome-banner {
+    border-radius: 26px; border: 0;
+    background: var(--hero-ov), var(--scene) 30% 44% / cover no-repeat, #3A2A08;
+    box-shadow: 0 34px 60px -36px rgba(80,56,4,.9);
+}
+html body .welcome-label { color: #FFE7A8; font-weight: 700; letter-spacing: 2.8px; }
+html body .welcome-banner h2 { font-family: var(--serif); font-weight: 700; }
+
+/* ---------- Kartu statistik ---------- */
+html body .stat-card { border-radius: var(--r-card); border: 1px solid var(--border); background: linear-gradient(165deg, var(--surface), var(--surface-2)); }
+html body .stat-card::before { content: ""; position: absolute; left: 18px; right: 18px; top: auto; bottom: 0; width: auto; height: 12px; opacity: .6; background: var(--patra) left center / auto 12px repeat-x; }
+html body .stat-card::after { display: none; }
+html body .stat-card:hover { transform: translateY(-5px); border-color: #D9B04A; box-shadow: 0 30px 50px -28px rgba(150,104,6,.55); }
+html body .stat-card:hover::before { transform: none; opacity: 1; }
+html body .stat-icon { border: 0; color: #2A1B05; background: linear-gradient(145deg, #F4D675, #C99A1E); box-shadow: 0 12px 20px -12px rgba(150,104,6,.9); border-radius: 14px; }
+html body .stat-icon.icon-blue { background: linear-gradient(145deg, #7FA2EE, #3E62B8); color: #fff; }
+html body .stat-icon.icon-green { background: linear-gradient(145deg, #4FC592, #1F8A5F); color: #fff; }
+html body .stat-icon.icon-red { background: linear-gradient(145deg, #EE8A8A, #B64444); color: #fff; }
+html body .stat-icon.icon-yellow { background: linear-gradient(145deg, #F4D675, #C99A1E); color: #2A1B05; }
+html body .stat-number, html body .stat-card h3 { font: 700 30px var(--serif); color: var(--navy); }
+html body .stat-label { font-weight: 700; color: var(--text-soft); }
+
+/* ---------- Kartu konten ---------- */
+html body .content-card { border-radius: var(--r-card); border: 1px solid var(--border); background: var(--surface); }
+html body .content-card::before { left: 0; right: 0; height: 4px; opacity: 1; background: linear-gradient(90deg, #B8860B, #F1DFA6 55%, #E9BE45); }
+html body .content-title, html body .section-title, html body .content-card h4, html body .content-card h5 { font-family: var(--serif); font-weight: 700; color: var(--navy); }
+html body .content-title i, html body .section-heading-icon { color: #B8860B; }
+html body .view-all { color: #9A6F08; font-weight: 700; }
+
+/* ---------- Formulir & tombol ---------- */
+html body .form-label { font-weight: 700; color: var(--navy-light); }
+html body .form-control, html body .form-select, html body .input-group-text { border-radius: var(--r-ctl); min-height: 44px; border-color: var(--border); background-color: var(--input); font-family: var(--sans); }
+html body .form-control:focus, html body .form-select:focus { border-color: #C99A1E; box-shadow: 0 0 0 4px rgba(233,190,69,.25); }
+html body .btn { border-radius: var(--r-ctl); font-weight: 700; font-family: var(--sans); }
+html body .btn-yellow, html body .btn-primary, html body .btn-warning, html body .btn-gold {
+    color: #2A1B05; border: 0; background: var(--gold-grad); box-shadow: var(--gold-shadow);
+}
+html body .btn-yellow:hover, html body .btn-primary:hover, html body .btn-warning:hover, html body .btn-gold:hover {
+    color: #2A1B05; background: linear-gradient(180deg, #F2CC5A 0%, #C99512 100%); box-shadow: 0 22px 28px -14px rgba(150,104,6,.95), inset 0 1px 0 rgba(255,255,255,.5);
+}
+html body .btn-outline-secondary, html body .btn-outline-primary, html body .btn-light, html body .btn-light-custom { border-color: var(--border); color: var(--navy-light); background: var(--surface); }
+html body .btn-outline-secondary:hover, html body .btn-outline-primary:hover, html body .btn-light:hover, html body .btn-light-custom:hover { background: var(--gold-soft); border-color: #D9B04A; color: var(--navy); }
+
+/* ---------- Tabel ---------- */
+html body .table thead th { background: linear-gradient(180deg, #F8EDCB, #F3E3B0); color: #6B4D07; font-weight: 800; letter-spacing: 1.4px; border-bottom: 1px solid #E5D193; }
+html[data-theme="dark"] body .table thead th { background: #2A2213; color: #E7D08A; border-bottom-color: #3B3018; }
+html body .table tbody tr:hover td { background: var(--hover); }
+html body .reservation-id, html body .payment-amount { color: #9A6F08; font-weight: 800; }
+html body .badge-status, html body .status { border-radius: 999px; font-weight: 800; }
+html body .pagination .page-item.active .page-link { background: var(--gold-grad); border-color: transparent; color: #2A1B05; }
+
+/* ---------- Modal ---------- */
+html body .modal-content { border-radius: 24px; border: 0; box-shadow: var(--shadow-pop); overflow: hidden; }
+html body .modal-header { color: #fff; border: 0; background: var(--hero-ov), var(--scene) 70% 62% / cover no-repeat, #3A2A08; }
+html body .modal-header .modal-title { color: #fff; font-family: var(--serif); font-weight: 700; }
+html body .modal-header .btn-close { filter: invert(1) brightness(2); opacity: .9; }
+html body .modal-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: var(--patra-lt) center / auto 12px repeat-x; opacity: .5; }
+
+/* ---------- Footer, scrollbar ---------- */
+html body footer { color: var(--muted); }
+html body footer::before { height: 16px; background: var(--patra) center / auto 16px repeat-x; opacity: .5; filter: none; }
+html body ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #E0B54A, #A97B0B); border-radius: 8px; }
+
+/* ---------- Responsif ---------- */
+@media (max-width: 768px) {
+    html body .topbar, html body .welcome-banner { border-radius: 20px; }
+    html body .stat-number, html body .stat-card h3 { font-size: 26px; }
+}
