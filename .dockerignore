@@ -10,3 +10,4 @@ public/uploads/profil/*
 public/uploads/bukti_pembayaran/*
 storage/karyawan/uploads/avatar/*
 storage/logs/*
+database/reverhost_restore.sql

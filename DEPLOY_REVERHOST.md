@@ -1,17 +1,18 @@
 # Deploy Hotelku ke Reverhost
 
-Proyek ini memakai PHP native dan PostgreSQL. Dockerfile menjalankan PHP 8.4 pada port yang diberikan Reverhost, memasang `pdo_pgsql` dan `mbstring`, serta meneruskan semua rute MVC ke `public/index.php`.
+Proyek ini memakai PHP native dan PostgreSQL. Dockerfile menjalankan PHP 8.4 pada port yang diberikan Reverhost, memasang `pdo_pgsql` dan `mbstring`, memakai bundle CA sistem untuk verifikasi TLS PostgreSQL, serta meneruskan semua rute MVC ke `public/index.php`.
 
-## 1. Siapkan database
+## 1. Pulihkan database dari dump
 
-Di terminal pada folder proyek Reverhost yang akan dipakai:
+`database/reverhost_restore.sql` berasal dari dump yang Anda kirim. File ini memuat struktur **dan data**, termasuk function, trigger, dan 30 blok `COPY`; file dibuat kompatibel dengan PostgreSQL 16 dengan membuang perintah timeout/owner yang tidak berlaku di database terkelola. File ini sengaja dikecualikan dari Git dan image Docker karena berisi data akun, pelanggan, reservasi, dan transaksi.
+
+Pulihkan hanya ke database Reverhost yang kosong. Dump berisi `COPY FROM stdin`, jadi gunakan klien `psql` lokal, bukan tombol query satu-perintah. Ambil connection string database dari Reverhost dan jalankan:
 
 ```sh
-rever db create main
-rever db query --file database/schema_reverhost.sql
+psql "<connection-string-database>" -v ON_ERROR_STOP=1 -f database/reverhost_restore.sql
 ```
 
-Jika database `main` sudah ada, lewati perintah `db create`. Jalankan file skema hanya pada database baru yang masih kosong. File tersebut hanya membuat tabel, relasi, indeks, sequence, dan view; file tidak menyalin data akun atau data reservasi dari database lama.
+Jika database saat ini sudah berisi skema atau data, backup dulu sebelum mengosongkan/mengganti isinya. Jangan jalankan dump ini ke database yang sudah terisi.
 
 ## 2. Atur environment aplikasi
 
@@ -43,7 +44,7 @@ rever deployments list
 rever logs
 ```
 
-Pastikan `DATABASE_URL` menunjuk ke database yang sama dengan tempat `schema_reverhost.sql` dijalankan. Pada database baru belum ada akun admin, karyawan, kamar, atau tipe kamar; buat/isi data awal sebelum menguji alur reservasi. Jangan memakai `tests/seed_test_data.sql` untuk produksi karena berisi akun uji.
+Pastikan `DATABASE_URL` aplikasi menunjuk ke database yang sama dengan tempat dump dipulihkan. Dump ini membawa data pengguna dan operasional dari sumber, jadi jangan tambahkan `tests/seed_test_data.sql` ke database tersebut.
 
 ## Catatan unggahan
 

@@ -20,6 +20,7 @@ RUN mkdir -p \
 ENV PORT=3000 \
     APP_DEBUG=false \
     APP_ERROR_LOG=/dev/stderr \
+    PGSSLROOTCERT=/etc/ssl/certs/ca-certificates.crt \
     PHP_CLI_SERVER_WORKERS=2
 
 USER www-data
