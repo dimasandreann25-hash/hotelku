@@ -14,8 +14,12 @@ final class Database
         if (self::$pdo === null) {
             $c = require BASE_PATH . '/config/database.php';
             try {
+                $dsn = "pgsql:host={$c['host']};port={$c['port']};dbname={$c['dbname']}";
+                if (!empty($c['sslmode'])) {
+                    $dsn .= ";sslmode={$c['sslmode']}";
+                }
                 self::$pdo = new PDO(
-                    "pgsql:host={$c['host']};port={$c['port']};dbname={$c['dbname']}",
+                    $dsn,
                     $c['username'],
                     $c['password'],
                     [

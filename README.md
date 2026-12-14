@@ -61,6 +61,9 @@ Untuk mengubah, salin `.env.example` menjadi `.env` atau set environment variabl
 (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`). **Ubah kata sandi bawaan sebelum dipakai produksi.**
 Database dibuat dari berkas di `database/` (tidak ada perubahan skema).
 
+Untuk deploy ke Reverhost, konfigurasi database juga menerima `DATABASE_URL` (termasuk `sslmode=verify-full`).
+Gunakan [panduan deploy Reverhost](DEPLOY_REVERHOST.md) dan skema bersih `database/schema_reverhost.sql` untuk database PostgreSQL baru.
+
 ## Menjalankan
 
 **XAMPP**: letakkan folder di `htdocs/hotel_reservasi`, aktifkan `mod_rewrite` dan `AllowOverride All`,
