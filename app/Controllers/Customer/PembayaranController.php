@@ -173,7 +173,7 @@ if ($file['size'] > 2 * 1024 * 1024) {
     gagalPembayaran('Ukuran file maksimal 2 MB.', $idReservasi);
 }
 
-$finfo = new finfo(FILEINFO_MIME_TYPE);
+$finfo = new \finfo(\FILEINFO_MIME_TYPE);
 $mime = $finfo->file($file['tmp_name']);
 
 $tipeDiizinkan = [

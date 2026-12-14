@@ -124,7 +124,7 @@ if ($file['size'] > 2 * 1024 * 1024) {
     $this->redirect('customer/profil');
 }
 
-$finfo = new finfo(FILEINFO_MIME_TYPE);
+$finfo = new \finfo(\FILEINFO_MIME_TYPE);
 $mime = $finfo->file($file['tmp_name']);
 
 $jenis_gambar = [
