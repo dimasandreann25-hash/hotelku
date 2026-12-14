@@ -29,7 +29,8 @@ final class Database
                     ]
                 );
             } catch (PDOException $e) {
-                error_log('Koneksi database gagal: ' . $e->getMessage());
+                // Kirim ke handler log SAPI agar pesan koneksi tampak di log container.
+                error_log('Koneksi database gagal: ' . $e->getMessage(), 4);
                 http_response_code(500);
                 exit('Koneksi database gagal. Periksa pengaturan database PostgreSQL.');
             }

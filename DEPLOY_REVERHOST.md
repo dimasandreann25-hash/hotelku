@@ -15,13 +15,15 @@ Jika database `main` sudah ada, lewati perintah `db create`. Jalankan file skema
 
 ## 2. Atur environment aplikasi
 
-Ambil connection string dari `rever db info --json`, lalu simpan sebagai environment aplikasi. Jangan menaruh connection string di Git atau membagikannya di chat.
+Impor environment dari file lokal `.env.example` ke aplikasi Reverhost:
 
 ```sh
-rever env set DATABASE_URL="<connection-string-dari-rever-db-info>" APP_BASE_URL="https://<slug-aplikasi>.easyhost.fun" APP_DEBUG=false
+rever env import .env.example
+rever env set APP_BASE_URL="https://<slug-aplikasi>.easyhost.fun" APP_DEBUG=false
 ```
 
 Reverhost tidak mengirim file `.env` ke aplikasi. Nilai environment akan tersedia sesudah deploy berikutnya.
+File `.env.example` tetap hanya dibaca oleh perintah import di komputer lokal; Reverhost tidak memuatnya otomatis saat aplikasi berjalan.
 
 ## 3. Pasang Dockerfile dan deploy
 
